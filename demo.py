@@ -1,4 +1,4 @@
-name: Python Application CI
+name: Python CI
 
 on:
   push:
@@ -8,22 +8,19 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
-          python-version: '3.10'
-          cache: 'pip'
+          python-version: '3.9'
 
-      - name: Verify Python installation
-        run: |
-          python --version
-          pip --version
+      - name: Verify Python
+        run: python --version
 
       - name: Install dependencies
         run: |
@@ -31,5 +28,4 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run tests
-        run: |
-          pytest
+        run: pytest
